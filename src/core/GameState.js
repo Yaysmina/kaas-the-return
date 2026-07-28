@@ -40,6 +40,27 @@ class GameState {
         this.unlocks = {
             businessTab: false
         };
+
+        // Factory state
+        this.factory = {
+            machines: [],
+            nextMachineId: 1,
+        };
+
+        // Cheese inventory (global)
+        this.inventory = {
+            A: 0, B: 0, C: 0, D: 0, E: 0, F: 0,
+        };
+
+        // Cheese Corner (Business tab)
+        this.cheeseCorner = {
+            bulkBuyer: {
+                k: 1,
+                currentOrder: null,
+                timerRemaining: 0,
+                isWaiting: false,
+            },
+        };
     }
 }
 

@@ -39,6 +39,7 @@
                     <span class="tab-icon">🏭</span>
                     <span class="tab-label">Factory</span>
                     <span class="unlock-info">Need 4🐄</span>
+                    <span class="badge" id="factory-ready-badge" style="display: none;"></span>
                 </button>
                 <button class="tab-button" data-tab="tab-settings">
                     <span class="tab-icon">⚙️</span>
@@ -49,6 +50,12 @@
                     <span class="tab-label">Changelog</span>
                 </button>
             </nav>
+            <div id="sidebar-cheese-inventory" class="sidebar-inventory" style="display: none;">
+                <h4>🧀 Inventory</h4>
+                <div id="sidebar-cheese-inventory-list">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
         </aside>
 
         <header class="game-header">
@@ -56,7 +63,7 @@
                 <div class="resource"><span id="milk-display">0</span>🥛</div>
                 <div class="resource"><span id="gold-display">0</span>🪙</div>
                 <div class="resource" id="cow-cash-resource-display" style="display: none;"><span id="cow-cash-display">0</span>💵</div>
-                <div class="resource" id="factory-funds-resource-display" style="display: none;">Factory Funds: <span id="factory-funds-display">0</span></div>
+                <div class="resource" id="factory-funds-resource-display" style="display: none;"><span id="factory-funds-display">0</span>⚙️</div>
             </div>
         </header>
 
@@ -70,7 +77,6 @@
                         <div id="farm-milk-making" class="subsection-locked" data-unlock-condition="cows:1">
                             <span class="unlock-info subsection-unlock-info">Requires 1 Cow</span>
                             <div class="card">
-                                <h3>Milk Production</h3>
                                 <div class="big-action-container">
                                     <button id="make-raw-milk-button" class="big-tap-button" disabled>🥛</button>
                                     <p>Tap to Milk!</p>
@@ -87,7 +93,7 @@
                                     <span class="stat-value">+<span id="cows-milk-yield">0</span> Raw🥛</span>
                                 </div>
                                 <div class="button-group" style="margin-top: 16px;">
-                                    <button id="toggle-auto-tap-button" class="action secondary" style="width: 100%;" disabled>Auto-Tap Off</button>
+                                    <button id="toggle-auto-tap-button" class="action btn-blue" style="width: 100%;" disabled>Auto-Tap Off</button>
                                 </div>
                             </div>
                         </div>
@@ -103,7 +109,7 @@
                                 <span class="stat-value"><span id="effective-cow-cost-display">50</span>🪙</span>
                             </div>
                             <div class="button-group" style="margin-top: 20px;">
-                                <button id="buy-cow-button" class="action" style="width: 100%;">Buy Cow</button>
+                                <button id="buy-cow-button" class="action btn-green" style="width: 100%;">Buy Cow</button>
                             </div>
                         </div>
                     </div>
@@ -113,7 +119,7 @@
                         <div id="farm-processing" class="subsection-locked" data-unlock-condition="cows:1">
                             <span class="unlock-info subsection-unlock-info">Requires 1 Cow</span>
                             <div class="card">
-                                <h3>Dairy Processing</h3>
+                                <h3>Milk Processing</h3>
                                 <div class="stat-row">
                                     <span class="stat-label">Raw Milk Stock</span>
                                     <span class="stat-value"><span id="raw-milk-count">0</span>🥛</span>
@@ -122,13 +128,9 @@
                                     <span class="stat-label">Processed Milk</span>
                                     <span class="stat-value"><span id="milk-count-farm">0</span>🥛</span>
                                 </div>
-                                <hr>
-                                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 12px;">
-                                    Process raw milk into sellable milk.
-                                </p>
                                 <div class="button-group">
-                                    <button id="process-milk-button" class="action" style="width: 100%;" disabled>Process <span id="effective-raw-milk-cost-display">10</span> Raw🥛</button>
-                                    <button id="process-all-milk-button" class="action" style="width: 100%; display: none;">Process All</button>
+                                    <button id="process-milk-button" class="action btn-blue" style="width: 100%;" disabled>Process <span id="effective-raw-milk-cost-display">10</span> Raw🥛</button>
+                                    <button id="process-all-milk-button" class="action btn-blue" style="width: 100%; display: none;">Process All</button>
                                 </div>
                             </div>
                         </div>
@@ -137,7 +139,7 @@
                             <span class="unlock-info subsection-unlock-info">Requires 7 Cows</span>
                             <div class="card">
                                 <h3>Ripening Room</h3>
-                                <p>Advanced dairy aging facilities coming soon.</p>
+                                <p>Ripe Milk production coming soon...</p>
                             </div>
                         </div>
                     </div>
@@ -149,26 +151,43 @@
                 <h2>Marketplace</h2>
                 <div class="card" id="business-milk-market">
                     <h3>Milk Market</h3>
-                    <p style="margin-bottom: 20px; color: var(--text-muted);">Sell your processed milk to local customers.</p>
                     <div id="customer-queue">
                         <!-- Customers and timer injected via JS -->
                     </div>
                 </div>
                 
-                <div class="game-grid">
-                    <div id="business-cheese-corner" class="subsection-locked" data-unlock-condition="cows:4">
-                        <span class="unlock-info subsection-unlock-info">Requires 4 Cows (Factory)</span>
-                        <div class="card">
-                            <h3>Cheese Corner</h3>
-                            <p>Sell artisanal cheese here.</p>
+                <div id="business-cheese-corner" class="subsection-locked" data-unlock-condition="cows:4">
+                    <span class="unlock-info subsection-unlock-info">Requires 4 Cows (Factory)</span>
+                    <div class="card">
+                        <h3>Cheese Corner</h3>                        
+                        <div class="cheese-slots-grid">
+                            <!-- Slot 1: Bulk Buyers -->
+                            <div id="cheese-bulk-buyer" class="cheese-slot">
+                                <h4>📦 Bulk Buyer</h4>
+                                <div id="bulk-buyer-content">
+                                    <!-- Injected via JS -->
+                                </div>
+                            </div>
+                            
+                            <!-- Slot 2: Cheese Connoisseur (Locked) -->
+                            <div id="cheese-connoisseur" class="cheese-slot locked-slot">
+                                <h4>🧀 Cheese Connoisseur</h4>
+                                <p class="unlock-info">Requires Factory Level 2</p>
+                            </div>
+                            
+                            <!-- Slot 3: Cheese Collector (Locked) -->
+                            <div id="cheese-collector" class="cheese-slot locked-slot">
+                                <h4>🧀 Cheese Collector</h4>
+                                <p class="unlock-info">Requires Factory Level 3</p>
+                            </div>
                         </div>
                     </div>
-                    <div id="business-gourmet-goods" class="subsection-locked" data-unlock-condition="cows:7">
-                        <span class="unlock-info subsection-unlock-info">Requires 7 Cows (Premium Production)</span>
-                        <div class="card">
-                            <h3>Gourmet Goods</h3>
-                            <p>Sell premium aged products here.</p>
-                        </div>
+                </div>
+                <div id="business-gourmet-goods" class="subsection-locked" data-unlock-condition="cows:7">
+                    <span class="unlock-info subsection-unlock-info">Requires 7 Cows (Premium Production)</span>
+                    <div class="card">
+                        <h3>Gourmet Goods</h3>
+                        <p>Sell premium aged products here.</p>
                     </div>
                 </div>
             </div>
@@ -178,7 +197,6 @@
                 <h2>Upgrades</h2>
                 <div class="card" id="upgrades-cow-cash">
                     <h3>Cow Cash Upgrades</h3>
-                    <p style="margin-bottom: 20px; color: var(--text-muted);">Invest your hard-earned Cow Cash into permanent improvements.</p>
                     <div class="upgrades-grid-container" id="cow-cash-upgrades-container">
                         <!-- Upgrades injected via JS -->
                     </div>
@@ -190,8 +208,13 @@
                 <h2>Industrial Complex</h2>
                 <div class="game-grid">
                     <div class="card" id="factory-fresh">
-                        <h3>Fresh Factory</h3>
-                        <p>Automated cheese production lines.</p>
+                        <h3>🏭 Fresh Factory</h3>
+                        <div id="factory-machine-list">
+                            <!-- Machine cards injected via JS -->
+                        </div>
+                        <div class="button-group" style="margin-top: 16px;">
+                            <button id="purchase-machine-btn" class="action btn-yellow" style="width: 100%;">Purchase Machine</button>
+                        </div>
                     </div>
                     <div id="factory-premium-production" class="subsection-locked" data-unlock-condition="cows:7">
                         <span class="unlock-info subsection-unlock-info">Requires 7 Cows (Ripe Milk)</span>
@@ -221,6 +244,21 @@
             <!-- Changelog Tab -->
             <div id="tab-changelog" class="tab-pane">
                 <h2>Changelog</h2>
+                <div class="card">
+                    <div class="changelog-version">
+                        <p> 28 July 2026</p>
+                        <h3>Version 0.4.0: 🧀 CHEESE 🧀</h3>
+                        <ul style="padding-left: 20px;">
+                            <li>🆕 Added the Factory</li>
+                            <li>🆕 Added Machines</li>
+                            <li>🆕 Added 6 types of cheese</li>
+                            <li>🆕 Added the Cheese Corner</li>
+                            <li>🆕 Bulk Buyer now appear in the cheese corner</li>
+                            <li>🆕 Upgrade Machines with Factory Funds to unlock more cheese</li>
+                            <li>➕ Improved visuals all-around</li>
+                        </ul>
+                    </div>
+                </div>
                 <div class="card">
                     <div class="changelog-version">
                         <p> 19 Feb 2026</p>
@@ -414,8 +452,8 @@
 
         <footer class="game-footer">
             <p>Yaysmina</p>
-            <p>Version 0.3.7 - Visual Upgrade</p>
-            <p>19 Feb 2026</p>
+            <p>Version 0.4.0 - 🧀 CHEESE 🧀</p>
+            <p>28 July 2026</p>
         </footer>
     </div>
     <script type="module" src="./src/main.js"></script>

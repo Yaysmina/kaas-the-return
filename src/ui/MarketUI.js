@@ -42,7 +42,7 @@ export function updateMarketUI() {
             parseEmojis(div);
 
             const btn = document.createElement('button');
-            btn.className = 'action sell-milk-button secondary';
+            btn.className = 'action btn-blue sell-milk-button';
             btn.innerHTML = parseEmojisInText(`Sell ${c.request}🥛`);
             btn.dataset.cost = c.request; 
             btn.dataset.id = c.id;

@@ -4,7 +4,9 @@ import { ProductionManager } from '../managers/ProductionManager.js';
 import { UpgradeManager } from '../managers/UpgradeManager.js';
 import { UPGRADES } from '../data/UpgradesData.js';
 import { updateMarketUI } from './MarketUI.js';
-import { PRODUCTION, COSTS } from '../core/Constants.js';
+import { updateFactoryUI } from './FactoryUI.js';
+import { updateBusinessUI } from './BusinessUI.js';
+import { PRODUCTION, COSTS, UNLOCK } from '../core/Constants.js';
 import { parseEmojis, parseEmojisInText } from '../core/EmojiUtils.js';
 
 export class UIManager {
@@ -54,7 +56,7 @@ export class UIManager {
                     <span class="stat-label">Currently</span>
                     <span class="stat-value" id="upg-eff-${key}">-</span>
                 </div>
-                <button class="upgrade-button" id="upg-btn-${key}">Purchase</button>
+                <button class="upgrade-button btn-green" id="upg-btn-${key}">Purchase</button>
             `;
             parseEmojis(div);
             container.appendChild(div);
@@ -117,7 +119,7 @@ export class UIManager {
         this.get('process-milk-button').disabled = state.resources.rawMilk < milkCost;
         this.get('process-all-milk-button').disabled = state.resources.rawMilk < milkCost;
 
-        const factoryUnlocked = state.resources.cows >= 4;
+        const factoryUnlocked = state.resources.cows >= UNLOCK.FACTORY_COWS;
         this.get('process-milk-button').style.display = factoryUnlocked ? 'none' : 'inline-block';
         this.get('process-all-milk-button').style.display = factoryUnlocked ? 'inline-block' : 'none';
         if (factoryUnlocked) {
@@ -150,12 +152,13 @@ export class UIManager {
             }
         });
 
-        // Farm Tab Raw Milk Count
+        // Farm Tab Milk Count (shows how much milk can be made from raw milk)
         const rawMilkCountSpan = document.getElementById('farm-raw-milk-count');
         if (rawMilkCountSpan) {
-            const rawMilkCount = state.resources.rawMilk;
-            rawMilkCountSpan.textContent = rawMilkCount > 0 ? rawMilkCount : '';
-            rawMilkCountSpan.style.display = rawMilkCount > 0 ? 'block' : 'none';
+            const milkCost = ProductionManager.getCurrentRawMilkCost();
+            const producibleMilk = milkCost > 0 ? Math.floor(state.resources.rawMilk / milkCost) : 0;
+            rawMilkCountSpan.textContent = producibleMilk > 0 ? producibleMilk : '';
+            rawMilkCountSpan.style.display = producibleMilk > 0 ? 'block' : 'none';
         }
 
         // Business Tab Customer Count
@@ -170,11 +173,16 @@ export class UIManager {
             }
         }
 
-        // Upgrades Tab Available Upgrades Count
+        // Upgrades Tab Available Upgrades Count & Hide Unlock Badge
         const upgradesTabBtn = document.querySelector('button[data-tab="tab-upgrades"]');
         const upgradeCountSpan = document.getElementById('upgrades-count');
         if (upgradesTabBtn && upgradeCountSpan) {
             const isUnlocked = !upgradesTabBtn.classList.contains('locked');
+            // Hide the "Need 15💵" unlock info when tab is unlocked
+            const unlockInfo = upgradesTabBtn.querySelector('.unlock-info');
+            if (unlockInfo) {
+                unlockInfo.style.display = isUnlocked ? 'none' : 'block';
+            }
             if (isUnlocked) {
                 let availableCount = 0;
                 Object.keys(UPGRADES).forEach(key => {
@@ -195,5 +203,7 @@ export class UIManager {
         }
 
         updateMarketUI();
+        updateFactoryUI();
+        updateBusinessUI();
     }
 }

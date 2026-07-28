@@ -2,10 +2,13 @@ import { state } from './core/GameState.js';
 import { ResourceManager } from './managers/ResourceManager.js';
 import { ProductionManager } from './managers/ProductionManager.js';
 import { MarketManager } from './managers/MarketManager.js';
+import { FactoryManager } from './managers/FactoryManager.js';
+import { BusinessManager } from './managers/BusinessManager.js';
 import { UnlockManager } from './managers/UnlockManager.js';
 import { SaveManager } from './managers/SaveManager.js';
 import { UIManager } from './ui/UIManager.js';
 import { parseAllEmojis } from './core/EmojiUtils.js';
+import { initUnlockConditions } from './core/UnlockConditions.js';
 
 const ui = new UIManager();
 
@@ -15,6 +18,7 @@ document.getElementById('make-raw-milk-button').onclick = () => ProductionManage
 document.getElementById('toggle-auto-tap-button').onclick = () => ProductionManager.toggleAutoTap();
 document.getElementById('process-milk-button').onclick = () => ProductionManager.processMilk();
 document.getElementById('process-all-milk-button').onclick = () => ProductionManager.processMilk(true);
+document.getElementById('purchase-machine-btn').onclick = () => FactoryManager.purchaseMachine();
 
 // Save/Load Event Bindings
 document.getElementById('btn-save').onclick = () => {
@@ -105,6 +109,8 @@ function gameLoop() {
 
     // 1. Logic Updates
     MarketManager.tick(dt);
+    FactoryManager.tick(dt);
+    BusinessManager.tick(dt);
     UnlockManager.processUnlocks();
     
     // 2. UI Render - Running this in requestAnimationFrame ensures smooth 60fps
@@ -123,6 +129,9 @@ window.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => {
         parseAllEmojis();
     }, 0);
+
+    // Patch unlock conditions from Constants.js so HTML reflects the single source of truth
+    initUnlockConditions();
 
     // Try to load saved game
     const hasSave = SaveManager.hasSave();

@@ -5,7 +5,7 @@ export const COSTS = {
 
 export const PRODUCTION = {
     BASE_TAPS_PER_CYCLE: 10,
-    AUTO_TAP_SPEED_MS: 1000 / 4, // 4 taps per second
+    AUTO_TAP_SPEED_MS: 1000 / 4
 };
 
 export const MARKET = {
@@ -14,7 +14,29 @@ export const MARKET = {
     BASE_ARRIVAL_TIME: 15,
 };
 
+export const FACTORY = {
+    BASE_MACHINE_COST: 125,
+    MACHINE_COST_MULTIPLIER: 4,
+    LEVEL_2_UPGRADE_BASE_COST: 10,
+    LEVEL_3_UPGRADE_BASE_COST: 50,
+    MAX_BULK_LEVEL_1: 3,
+    MAX_BULK_LEVEL_2: 5,
+    MAX_BULK_LEVEL_3: 8,
+};
+
+export const CHEESE_CORNER = {
+    BULK_BUYER_BASE_WAIT: 60,
+    BULK_BUYER_SWITCH_CHANCE: 0.67,  // 67% chance to switch cheese type
+    BULK_BUYER_BASE_REWARD_COINS: 10,
+    BULK_BUYER_BASE_REWARD_FUNDS: 1,
+};
+
+export const UNLOCK = {
+    FACTORY_COWS: 4,
+    PREMIUM_COWS: 10,
+};
+
 export const DEV_CHEATS = {
     MARKET_SPEED: 1,
-    TAP_BOOST: 1 // Default tap strength is 1
+    TAP_BOOST: 1
 };

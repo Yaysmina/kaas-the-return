@@ -15,7 +15,7 @@ export class SaveManager {
      */
     static serialize() {
         return {
-            version: '0.3.6',
+            version: '0.4.0',
             timestamp: Date.now(),
             resources: {
                 gold: state.resources.gold,
@@ -47,7 +47,20 @@ export class SaveManager {
             },
             unlocks: {
                 businessTab: state.unlocks.businessTab
-            }
+            },
+            factory: {
+                machines: state.factory.machines,
+                nextMachineId: state.factory.nextMachineId,
+            },
+            inventory: { ...state.inventory },
+            cheeseCorner: {
+                bulkBuyer: {
+                    k: state.cheeseCorner.bulkBuyer.k,
+                    currentOrder: state.cheeseCorner.bulkBuyer.currentOrder,
+                    timerRemaining: state.cheeseCorner.bulkBuyer.timerRemaining,
+                    isWaiting: state.cheeseCorner.bulkBuyer.isWaiting,
+                },
+            },
         };
     }
 
@@ -108,6 +121,30 @@ export class SaveManager {
             // Unlocks
             if (data.unlocks) {
                 state.unlocks.businessTab = data.unlocks.businessTab || false;
+            }
+
+            // Factory
+            if (data.factory) {
+                state.factory.machines = data.factory.machines || [];
+                state.factory.nextMachineId = data.factory.nextMachineId || 1;
+            }
+
+            // Inventory
+            if (data.inventory) {
+                state.inventory.A = data.inventory.A || 0;
+                state.inventory.B = data.inventory.B || 0;
+                state.inventory.C = data.inventory.C || 0;
+                state.inventory.D = data.inventory.D || 0;
+                state.inventory.E = data.inventory.E || 0;
+                state.inventory.F = data.inventory.F || 0;
+            }
+
+            // Cheese Corner
+            if (data.cheeseCorner) {
+                state.cheeseCorner.bulkBuyer.k = data.cheeseCorner.bulkBuyer?.k || 1;
+                state.cheeseCorner.bulkBuyer.currentOrder = data.cheeseCorner.bulkBuyer?.currentOrder || null;
+                state.cheeseCorner.bulkBuyer.timerRemaining = data.cheeseCorner.bulkBuyer?.timerRemaining || 0;
+                state.cheeseCorner.bulkBuyer.isWaiting = data.cheeseCorner.bulkBuyer?.isWaiting || false;
             }
 
             console.log('Game loaded successfully');
@@ -240,6 +277,24 @@ export class SaveManager {
 
         // Reset unlocks
         state.unlocks.businessTab = false;
+
+        // Reset factory
+        state.factory.machines = [];
+        state.factory.nextMachineId = 1;
+
+        // Reset inventory
+        state.inventory.A = 0;
+        state.inventory.B = 0;
+        state.inventory.C = 0;
+        state.inventory.D = 0;
+        state.inventory.E = 0;
+        state.inventory.F = 0;
+
+        // Reset cheese corner
+        state.cheeseCorner.bulkBuyer.k = 1;
+        state.cheeseCorner.bulkBuyer.currentOrder = null;
+        state.cheeseCorner.bulkBuyer.timerRemaining = 0;
+        state.cheeseCorner.bulkBuyer.isWaiting = false;
 
         console.log('Game reset to initial state');
     }

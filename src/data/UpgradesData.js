@@ -15,7 +15,7 @@ export const UPGRADES = {
         description: "Reduces taps needed per cycle",
         maxLevel: 8,
         getCost: (level) => {
-            const costs = [3, 6, 9, 18, 27, 54, 81, 162];
+            const costs = [3, 6, 9, 18, 27, 54, 81, 243];
             return costs[level] || costs[costs.length - 1];
         },
         getEffect: (level) => Math.max(2, PRODUCTION.BASE_TAPS_PER_CYCLE - level),
